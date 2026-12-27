@@ -8,6 +8,8 @@ plain questions, defaults, allowed-answer lists and password prompts, with `Inpu
 
 ## Build and test
 
+For prompt changes, check the affected behavior with and without the optional JLine reader.
+
 - `mvn verify` builds the reactor. CI calls the shared `codehaus-plexus/.github` `maven.yml@master`
   workflow, which runs `mvn verify javadoc:javadoc` on JDK 8, 21 and 25 and on Linux, Windows and
   macOS; a push to master also deploys a snapshot. Site publishing is manual and not part of CI.
@@ -21,8 +23,7 @@ plain questions, defaults, allowed-answer lists and password prompts, with `Inpu
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - Behaviour of `Prompter`, `InputHandler` or `OutputHandler` (defaults, validation, password
   echo): the Javadoc of the interface and of its `Default*` or `JLine*` implementation, and the
@@ -31,5 +32,5 @@ pull request. A refactor with no visible effect needs none.
 - There are no pages beyond `site.xml` under the root `src/site` or under
   `plexus-interactivity-api/src/site`; the README and the Javadoc are the user guide. Keep the
   menus in those two `site.xml` files in sync if a page is ever added.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
