@@ -49,11 +49,7 @@ public class DefaultPrompter implements Prompter {
 
     @Override
     public String prompt(String message) throws PrompterException {
-        try {
-            writePrompt(message);
-        } catch (IOException e) {
-            throw new PrompterException("Failed to present prompt", e);
-        }
+        writePrompt(message);
 
         try {
             return inputHandler.readLine();
@@ -64,11 +60,7 @@ public class DefaultPrompter implements Prompter {
 
     @Override
     public String prompt(String message, String defaultReply) throws PrompterException {
-        try {
-            writePrompt(formatMessage(message, null, defaultReply));
-        } catch (IOException e) {
-            throw new PrompterException("Failed to present prompt", e);
-        }
+        writePrompt(formatMessage(message, null, defaultReply));
 
         try {
             String line = inputHandler.readLine();
@@ -88,11 +80,7 @@ public class DefaultPrompter implements Prompter {
         String line;
 
         do {
-            try {
-                writePrompt(formattedMessage);
-            } catch (IOException e) {
-                throw new PrompterException("Failed to present prompt", e);
-            }
+            writePrompt(formattedMessage);
 
             try {
                 line = inputHandler.readLine();
@@ -126,11 +114,7 @@ public class DefaultPrompter implements Prompter {
 
     @Override
     public String promptForPassword(String message) throws PrompterException {
-        try {
-            writePrompt(message);
-        } catch (IOException e) {
-            throw new PrompterException("Failed to present prompt", e);
-        }
+        writePrompt(message);
 
         try {
             return inputHandler.readPassword();
@@ -155,16 +139,16 @@ public class DefaultPrompter implements Prompter {
         return formatted.toString();
     }
 
-    private void writePrompt(String message) throws IOException {
-        outputHandler.write(message + ": ");
+    private void writePrompt(String message) throws PrompterException {
+        try {
+            outputHandler.write(message + ": ");
+        } catch (IOException e) {
+            throw new PrompterException("Failed to present prompt", e);
+        }
     }
 
     @Override
     public void showMessage(String message) throws PrompterException {
-        try {
-            writePrompt(message);
-        } catch (IOException e) {
-            throw new PrompterException("Failed to present prompt", e);
-        }
+        writePrompt(message);
     }
 }
